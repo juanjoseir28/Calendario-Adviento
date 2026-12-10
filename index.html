@@ -194,8 +194,8 @@
       { e: "👙", t: "3 minutos en LILY PINK", m: "Tienes 3 minutos para escoger ropita o productos en lily pink" }
     ];
 
-    const STORAGE_KEY = "adviento_susana_12_opened";
-    let opened = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    // Se mantiene solo en memoria: al refrescar la página, todos los regalos vuelven a cerrarse
+    let opened = [];
 
     function render() {
       const grid = document.getElementById("grid");
@@ -217,7 +217,6 @@
       const g = GIFTS[day - 1];
       if (!opened.includes(day)) {
         opened.push(day);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(opened));
         render();
         launchConfetti();
       }
