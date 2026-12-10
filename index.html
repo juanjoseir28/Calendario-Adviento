@@ -37,6 +37,7 @@
       filter: drop-shadow(0 4px 10px rgba(239, 68, 68, 0.55));
       animation: heartbeat 1.6s infinite ease-in-out;
       user-select: none;
+      pointer-events: none;
     }
     @keyframes heartbeat {
       0%, 100% { transform: scale(1); }
@@ -109,10 +110,6 @@
       border: 1.5px solid var(--gold);
       max-width: 390px;
       width: 100%;
-      min-height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
       animation: photoEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
     @keyframes photoEntrance {
@@ -125,12 +122,6 @@
       object-fit: cover;
       border-radius: 17px;
       display: block;
-    }
-    .photo-fallback {
-      color: var(--muted);
-      font-size: 0.9rem;
-      padding: 20px;
-      line-height: 1.45;
     }
     .intro-caption {
       margin-top: 16px;
@@ -345,17 +336,7 @@
   <!-- Pantalla inicial con la foto de ustedes y transición -->
   <div id="introOverlay" class="intro-overlay" onclick="enterCalendar()">
     <div class="photo-frame">
-      <!-- Reemplaza PEGA_AQUI_TU_FOTO con un enlace https://... de tu foto o un data:image/jpeg;base64,... -->
-      <img
-        id="couplePhoto"
-        src="PEGA_AQUI_TU_FOTO"
-        alt="Nosotros ♥"
-        onload="document.getElementById('photoFallback').style.display='none'"
-        onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='block'"
-      />
-      <div id="photoFallback" class="photo-fallback">
-        📸 Agrega el enlace o Base64 de tu foto en <strong>PEGA_AQUI_TU_FOTO</strong> para mostrarla aquí.
-      </div>
+      <img id="couplePhoto" src="foto.jpg" alt="Nosotros ♥" onerror="this.style.display='none'" />
     </div>
     <div class="intro-caption">Para el Amor de Mi Vida ♥</div>
     <p class="intro-sub">Tengo 12 sorpresas especiales preparadas para ti</p>
