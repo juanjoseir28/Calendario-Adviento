@@ -22,9 +22,129 @@
       background: radial-gradient(circle at top, #1b3b31 0%, var(--bg-1) 65%);
       color: var(--text);
       min-height: 100vh;
-      padding: 20px 14px 56px;
+      padding: 28px 44px 64px;
+      overflow-x: hidden;
+      position: relative;
     }
-    .container { max-width: 960px; margin: 0 auto; }
+
+    /* Corazón esquina superior izquierda */
+    .corner-heart {
+      position: fixed;
+      top: 14px;
+      left: 16px;
+      font-size: 2rem;
+      z-index: 40;
+      filter: drop-shadow(0 4px 10px rgba(239, 68, 68, 0.55));
+      animation: heartbeat 1.6s infinite ease-in-out;
+      user-select: none;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.12); }
+    }
+
+    /* Arbolitos de Navidad en los laterales */
+    .side-tree {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: clamp(2.1rem, 4vw, 3.4rem);
+      z-index: 30;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
+      animation: sway 3.5s infinite ease-in-out;
+      user-select: none;
+      pointer-events: none;
+    }
+    .side-tree.left { left: 10px; }
+    .side-tree.right { right: 10px; animation-delay: 1.75s; }
+    @keyframes sway {
+      0%, 100% { transform: translateY(-50%) rotate(-3deg); }
+      50% { transform: translateY(-50%) rotate(3deg); }
+    }
+
+    /* Pantalla de bienvenida con foto */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #1c3d33 0%, #07110e 100%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      transition: opacity 0.85s ease, transform 0.85s ease, visibility 0.85s;
+    }
+    .intro-overlay.hide {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .photo-frame {
+      background: linear-gradient(145deg, rgba(245, 196, 81, 0.35), rgba(185, 28, 28, 0.35));
+      padding: 8px;
+      border-radius: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      border: 1.5px solid var(--gold);
+      max-width: 390px;
+      width: 100%;
+      animation: photoEntrance 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes photoEntrance {
+      from { opacity: 0; transform: translateY(24px) scale(0.92); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .photo-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 17px;
+      display: block;
+    }
+    .intro-caption {
+      margin-top: 16px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+    .intro-sub {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+    .btn-enter {
+      background: linear-gradient(135deg, #f5c451, #d99b1e);
+      color: #1a1200;
+      border: none;
+      border-radius: 999px;
+      padding: 13px 30px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(245, 196, 81, 0.35);
+      transition: transform 0.2s ease;
+    }
+    .btn-enter:active { transform: scale(0.96); }
+
+    /* Contenedor principal con transición al entrar */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s;
+    }
+    .container.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
     header { text-align: center; margin-bottom: 24px; }
     .badge {
       display: inline-block;
@@ -40,19 +160,30 @@
       margin-bottom: 10px;
     }
     h1 {
-      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      font-size: clamp(1.6rem, 4vw, 2.45rem);
       color: var(--gold);
       line-height: 1.2;
       margin-bottom: 6px;
     }
     .subtitle { color: var(--muted); font-size: 1rem; }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 14px;
     }
-    @media (max-width: 780px) { .grid { grid-template-columns: repeat(3, 1fr); } }
-    @media (max-width: 500px) { .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
+    @media (max-width: 780px) {
+      .grid { grid-template-columns: repeat(3, 1fr); }
+      body { padding: 24px 36px 60px; }
+    }
+    @media (max-width: 500px) {
+      .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      body { padding: 24px 28px 60px; }
+      .side-tree { font-size: 1.75rem; }
+      .side-tree.left { left: 4px; }
+      .side-tree.right { right: 4px; }
+    }
+
     .door {
       aspect-ratio: 1 / 1;
       border-radius: 18px;
@@ -100,6 +231,22 @@
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+
+    /* Mensaje romántico inferior */
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(245, 196, 81, 0.2);
+    }
+    .love-footer {
+      font-size: clamp(1.35rem, 3.5vw, 1.85rem);
+      font-weight: 900;
+      color: var(--gold);
+      text-shadow: 0 4px 18px rgba(245, 196, 81, 0.35);
+      letter-spacing: 0.03em;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -158,14 +305,38 @@
   </style>
 </head>
 <body>
+  <!-- Corazón en la esquina superior izquierda -->
+  <div class="corner-heart" aria-hidden="true">❤️</div>
+
+  <!-- Arbolitos de Navidad en los laterales -->
+  <div class="side-tree left" aria-hidden="true">🎄</div>
+  <div class="side-tree right" aria-hidden="true">🎄</div>
+
+  <!-- Pantalla inicial con la foto de ustedes y transición -->
+  <div id="introOverlay" class="intro-overlay" onclick="enterCalendar()">
+    <div class="photo-frame">
+      <!-- Guarda tu foto como foto.jpg en la misma carpeta o reemplaza src por tu URL/Base64 -->
+      <img id="couplePhoto" src="foto.jpg" alt="Nosotros ♥" onerror="this.style.display='none'" />
+    </div>
+    <div class="intro-caption">Para el Amor de Mi Vida ♥</div>
+    <p class="intro-sub">Tengo 12 sorpresas especiales preparadas para ti</p>
+    <button class="btn-enter" onclick="enterCalendar()">Abrir mi calendario 🎁</button>
+  </div>
+
   <canvas id="confetti"></canvas>
-  <div class="container">
+
+  <div id="mainContent" class="container">
     <header>
       <div class="badge">✨ 12 Días de Sorpresas ✨</div>
       <h1>Calendario de Adviento Para el Amor de Mi Vida ♥</h1>
       <p class="subtitle">Para: <strong>Susana Vargas</strong> — Toca cada día para abrir tu regalo</p>
     </header>
+
     <div id="grid" class="grid"></div>
+
+    <footer>
+      <div class="love-footer">Te Amo Mona ❤️</div>
+    </footer>
   </div>
 
   <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) closeModal()">
@@ -194,8 +365,16 @@
       { e: "👙", t: "3 minutos en LILY PINK", m: "Tienes 3 minutos para escoger ropita o productos en lily pink" }
     ];
 
-    // Se mantiene solo en memoria: al refrescar la página, todos los regalos vuelven a cerrarse
+    // Estado solo en memoria: al refrescar la página se cierran todos los regalos
     let opened = [];
+
+    function enterCalendar() {
+      const overlay = document.getElementById("introOverlay");
+      const main = document.getElementById("mainContent");
+      overlay.classList.add("hide");
+      main.classList.add("visible");
+      launchConfetti();
+    }
 
     function render() {
       const grid = document.getElementById("grid");
